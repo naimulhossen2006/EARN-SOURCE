@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1 class="animated-headline">EARN SOURCE</h1>
+</header>
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <h2>Add Task</h2>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Task Name" required>
+        <textarea name="code" placeholder="Monetag Ad Code" rows="5" required></textarea>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>Task List</h2>
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <strong>{{ task['name'] }}</strong>
+            <pre>{{ task['code'] }}</pre>
+            <a class="btn-action" href="{{ url_for('delete_task', task_id=task['id']) }}">Delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

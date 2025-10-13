@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARN SOURCE - Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1 class="animated-headline">EARN SOURCE</h1>
+</header>
+
+<div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <div class="dashboard">
+        <p><strong>Name:</strong> {{ user['name'] }}</p>
+        <p><strong>Balance:</strong> {{ user['balance'] }} টাকা</p>
+        <p><strong>Referrals:</strong> {{ user['refer_count'] }}</p>
+
+        <h3>Daily Tasks</h3>
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <strong>{{ task['name'] }}</strong>
+                <pre>{{ task['code'] }}</pre>
+                <a class="btn-action" href="{{ url_for('complete_task', task_id=task['id']) }}">Complete Task +5</a>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn-action" href="{{ url_for('add_referral') }}">Add Referral +10</a>
+        <a class="btn-action" href="{{ url_for('check_withdraw') }}">Check Withdraw</a>
+    </div>
+</div>
+</body>
+</html>
